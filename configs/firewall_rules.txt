@@ -1,0 +1,12 @@
+### High‑level Firewall Rules
+
+# Rule order is important; top rules are matched first.
+
+1. Allow established and related connections (stateful inspection)
+2. Allow OSPF (protocol 89) between edge router and core
+3. Allow DHCP relay and DNS from internal hosts to servers
+4. Allow HTTPS and HTTP traffic from internal subnets to the Internet
+5. Allow site‑to‑site VPN ISAKMP (UDP 500) and ESP (protocol 50) to branch office
+6. Deny all other traffic and log
+
+# Note: Implement these rules in your firewall appliance or security software.  Syntax varies by vendor (e.g. Cisco ASA, Palo Alto, iptables).
